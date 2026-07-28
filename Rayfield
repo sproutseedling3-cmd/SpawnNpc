@@ -1,0 +1,265 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "MedicHOS rayf ver",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Give me a sec...",
+   LoadingSubtitle = "By October",
+   ShowText = "October", -- for mobile users to unhide Rayfield, change if you'd like
+   Theme = "Serenity", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from emitting warnings when the script has a version mismatch with the interface.
+
+   -- ScriptID = "sid_xxxxxxxxxxxx", -- Your Script ID from developer.sirius.menu — enables analytics, managed keys, and script hosting
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "MEDICHOS"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include Discord.gg/. E.g. Discord.gg/ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the Discord every time they load it up
+   },
+
+   KeySystem = true, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Key sys",
+      Subtitle = "ok",
+      Note = "Anom___(GUESS KEY)", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique, as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Anomaly"} -- List of keys that the system will accept, can be RAW file links (pastebin, github, etc.) or simple strings ("hello", "key22")
+   }
+})
+
+local MainTab = Window:CreateTab("Home page", 4483362458) -- Title, Image
+
+local Player = game.Players.LocalPlayer
+
+MainTab:CreateSection("Hello, " .. Player.DisplayName .. "!")
+
+local Button = MainTab:CreateButton({
+   Name = "Notes to know!(click)",
+   Callback = function()
+    Rayfield:Notify({
+   Title = "This Script is still in beta,we are currently finding scripters rn!",
+   Content = "And if your willing to help, go to the next button!(Dc link)",
+   Duration = 6.5,
+   Image = 4483362458,
+})
+   end,
+})
+
+MainTab:CreateButton({
+    Name = "JOIN MY DISCORD SERVER!🩷",
+    Callback = function()
+        if setclipboard then
+            setclipboard("https://discord.gg/n5nHecbFjB")
+            Rayfield:Notify({
+                Title = "Copied!",
+                Content = "Paste in it discord :3",
+                Duration = 3,
+                Image = 4483362458,
+            })
+        else
+            Rayfield:Notify({
+                Title = "Copy clipboard error",
+                Content = "COPY CLIPBOARD NOT SUPPORTED ON EXECUTORR!!",
+                Duration = 3,
+                Image = 4483362458,
+            })
+        end
+    end,
+})
+
+local SanityTab = Window:CreateTab("Sanity", 4483362458) -- Title, Image
+
+local Section = SanityTab:CreateSection("Animal Hospital Btw🤞")
+
+local Button = SanityTab:CreateButton({
+   Name = "Inf Sanity/Prevent Skinwalkers",
+   Callback = function()
+    local args = {
+    [1] = 0/0,
+    [2] = "boom its october",
+    [3] = true,
+    n = 3,
+}
+game:GetService("ReplicatedStorage").Util.Net:FindFirstChild("RE/PlayerLostSanity"):FireServer(unpack(args, 1, args.n or #args))
+   end,
+})
+
+local SoundTab = Window:CreateTab("Sounds", 4483362458) -- Title, Image
+
+local Section = SoundTab:CreateSection("i think u can hear it only")
+
+local Button = SoundTab:CreateButton({
+   Name = "Plays a flicker sound",
+   Callback = function()
+    local args = {
+    [1] = "flicker",
+}
+
+-- Evento recibido del servidor (OnClientEvent)
+firesignal(game:GetService("ReplicatedStorage").Util.Net["RE/PlayEffect"].OnClientEvent, table.unpack(args))
+   end,
+})
+
+local Button = SoundTab:CreateButton({
+   Name = "Plays a d34th sound",
+   Callback = function()
+    local args = {
+    [1] = "Death",
+    [2] = Vector3.new(-118.4646987915039, 3.427786350250244, 7.4786295890808105),
+}
+
+-- Evento recibido del servidor (OnClientEvent)
+firesignal(game:GetService("ReplicatedStorage").Util.Net["RE/PlaySoundAt"].OnClientEvent, table.unpack(args))
+   end,
+})
+
+local SpawnTab = Window:CreateTab("Spawns", 4483362458) -- Title, Image
+
+local Section = SpawnTab:CreateSection("every thing is visual in ts tab")
+
+local Button = SpawnTab:CreateButton({
+   Name = "Spawn Barney(Visual)",
+   Callback = function()
+    local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+local function findBarney()
+    for _, v in pairs(game:GetDescendants()) do
+        if v.Name == "Barney" and v:IsA("Model") then
+            return v
+        end
+    end
+end
+
+local barney = findBarney()
+
+if barney then
+    local clone = barney:Clone()
+    clone.Parent = workspace
+    clone:PivotTo(char.HumanoidRootPart.CFrame * CFrame.new(0,0,-5))
+    print("Barney spawned!")
+else
+    warn("Cant find em")
+end
+   end,
+})
+
+local Button = SpawnTab:CreateButton({
+   Name = "Spawn Liz(Visual)",
+   Callback = function()
+    local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+local function findLiz()
+	for _, v in pairs(game:GetDescendants()) do
+		if v:IsA("Model") and v.Name:lower():find("liz") then
+			return v
+		end
+	end
+end
+
+local liz = findLiz()
+
+if liz then
+	local clone = liz:Clone()
+	clone.Parent = workspace
+	clone:PivotTo(char.HumanoidRootPart.CFrame * CFrame.new(0,0,-8))
+	print("Liz spawned!")
+else
+	warn("couldnt find model retry plspsl")
+end
+   end,
+})
+
+local Button = SpawnTab:CreateButton({
+   Name = "Spawn Tiny Anomaly",
+   Callback = function()
+    local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+local function findTinyGuy()
+	for _, v in ipairs(game:GetDescendants()) do
+		if v:IsA("Model") and v.Name:lower():find("tinyguy") then
+			return v
+		end
+	end
+end
+
+local tinyGuy = findTinyGuy()
+
+if tinyGuy then
+	local clone = tinyGuy:Clone()
+	clone.Parent = workspace
+	clone:PivotTo(char.HumanoidRootPart.CFrame * CFrame.new(0, 0, -8))
+	print("tiny spawned!")
+else
+	warn("tiny model not found.")
+end
+   end,
+})
+
+local Button = SpawnTab:CreateButton({
+   Name = "Spawn Hider",
+   Callback = function()
+    local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+local function findHider()
+	for _, v in ipairs(game:GetDescendants()) do
+		if v:IsA("Model") and v.Name:lower():find("hider") then
+			return v
+		end
+	end
+end
+
+local hider = findHider()
+
+if hider then
+	local clone = hider:Clone()
+	clone.Parent = workspace
+	clone:PivotTo(char.HumanoidRootPart.CFrame * CFrame.new(0, 0, -8))
+	print("Hider spawned!")
+else
+	warn("Hider model not found.")
+end
+   end,
+})
+
+local Button = SpawnTab:CreateButton({
+   Name = "Spawn slimebert",
+   Callback = function()
+    local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+local function findSlimebert()
+	for _, v in ipairs(game:GetDescendants()) do
+		if v:IsA("Model") and v.Name:lower():find("slimebert") then
+			return v
+		end
+	end
+end
+
+local slimebert = findSlimebert()
+
+if slimebert then
+	local clone = slimebert:Clone()
+	clone.Parent = workspace
+	clone:PivotTo(char.HumanoidRootPart.CFrame * CFrame.new(0, 0, -8))
+	print("Slimebert spawned!")
+else
+	warn("Slimebert model not found.")
+end
+   end,
+})
